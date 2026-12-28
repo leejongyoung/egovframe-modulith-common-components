@@ -20,7 +20,8 @@ MSA 공통컴포넌트처럼 기능별 경계를 유지하면서도 배포·운�
 
 | 항목       | 내용                                                                     |
 |:-----------|:-------------------------------------------------------------------------|
-| 기반       | 전자정부 표준프레임워크 5.1.0 (`egovframe-boot-starter-parent:5.1.0`, `egovframe-boot-starter-*`), Spring Boot 3.5.x, Java 17 |
+| 기반       | 전자정부 표준프레임워크 5.1.0 (`egovframe-boot-starter-parent:5.1.0`, `egovframe-boot-starter-*`), Spring Boot 3.5.x |
+| JDK        | 17 (컴파일 기준), 21, 25 |
 | 모듈 구성  | Spring Modulith 1.4.11                                                   |
 | 화면       | Thymeleaf (서버 렌더링) + JSON API                                        |
 | 데이터     | Spring Data JPA, QueryDSL / 기본 내장 HSQLDB (`DATABASE/{db}` 에 DB별 DDL·DML) |
