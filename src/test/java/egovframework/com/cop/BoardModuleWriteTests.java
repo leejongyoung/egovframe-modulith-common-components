@@ -71,7 +71,6 @@ class BoardModuleWriteTests {
                 .containsEntry("STSFDG_AT", "N");
     }
 
-    // 첫 게시글 채번 시 선행 INSERT가 커밋될 수 있어 일반·블로그·커뮤니티의 기본 게시판을 사용한다.
     @ParameterizedTest
     @ValueSource(strings = {
             "BBSMSTR_000000000001DEFAULTBBS",

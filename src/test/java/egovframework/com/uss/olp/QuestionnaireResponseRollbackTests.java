@@ -3,7 +3,8 @@ package egovframework.com.uss.olp;
 import egovframework.com.uss.olp.qri.service.EgovQustnrRspnsResultService;
 import egovframework.com.uss.olp.qri.service.QustnrRspnsResultVO;
 import org.egovframe.rte.fdl.idgnr.EgovIdGnrService;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -18,10 +19,13 @@ import static org.assertj.core.api.Assertions.assertThat;
         "datasource.url=jdbc:hsqldb:mem:surveyRollback;shutdown=true",
         "datasource.driver-class-name=org.hsqldb.jdbc.JDBCDriver",
         "datasource.username=sa", "datasource.password=",
+        "datasource.hikari.maximum-pool-size=1", "datasource.hikari.minimum-idle=1",
+        "datasource.hikari.connection-timeout=2000",
         "spring.sql.init.schema-locations=classpath:db/hsql/com_DDL_hsql.sql",
         "spring.sql.init.data-locations=classpath:db/hsql/com_DML_hsql.sql"
 })
-@DirtiesContext
+// 매 경우에 채번기 캐시와 재제출로 커밋된 데이터를 함께 초기화한다.
+@DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_EACH_TEST_METHOD)
 class QuestionnaireResponseRollbackTests {
 
     @Autowired
@@ -34,11 +38,14 @@ class QuestionnaireResponseRollbackTests {
     @Autowired
     JdbcTemplate jdbcTemplate;
 
-    @Test
-    void resultIdFailureRollsBackRespondentAndEarlierAnswers() throws Exception {
-        // 10개짜리 블록에서 첫 답변에 쓸 ID 하나만 남기고 다음 블록 예약을 막는다.
-        for (int i = 0; i < 9; i++) {
-            resultIds.getNextStringId();
+    @ParameterizedTest
+    @ValueSource(ints = {1, 2})
+    void resultIdFailureRollsBackRespondentAndEarlierAnswers(int failingAnswer) throws Exception {
+        // 첫 답변부터 예약을 막거나, 10개짜리 블록에 첫 답변용 ID 하나만 남긴다.
+        if (failingAnswer == 2) {
+            for (int i = 0; i < 9; i++) {
+                resultIds.getNextStringId();
+            }
         }
         long nextId = jdbcTemplate.queryForObject(
                 "SELECT NEXT_ID FROM COMTECOPSEQ WHERE TABLE_NAME = 'QESRSPNS_ID'", Long.class);
