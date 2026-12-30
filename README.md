@@ -2,8 +2,8 @@
 
 [![eGovFrame](https://img.shields.io/badge/eGovFrame-5.1.0-134F8C?labelColor=white&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNzMuMjgyIDE3My4yODIiPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0xNzMuMjgyIDg2LjY1YzAgNDcuODQ0LTM4Ljc5NCA4Ni42MzItODYuNjQ2IDg2LjYzMkMzOC43OTkgMTczLjI4MiAwIDEzNC40OTQgMCA4Ni42NSAwIDM4Ljc4OCAzOC43OTkgMCA4Ni42MzYgMGM0Ny44NTIgMCA4Ni42NDYgMzguNzg4IDg2LjY0NiA4Ni42NSIvPjxwYXRoIGZpbGw9IiMwMDM3NjQiIGQ9Ik0xMjcuMzg5IDgwLjU5OGMtMTMuNzkxLTkuMzY1LTMxLjQzOS01LjU0Mi00MC43MTcgOC41MzMtNy43MiAxMS43NjctMTkuNDA1IDEzLjIzNS0yMy45MDYgMTMuMjM1LTE0Ljc1MSAwLTI0LjgyNC0xMC4zNjctMjcuODE4LTIxLjA5NWgtLjAxYy0uMDM5LS4xMDgtLjA1OS0uMi0uMDktLjMwNy0uMDI1LS4xMi0uMDU2LS4yMzMtLjA4OS0uMzY2LTEuMTc3LTQuNDY3LTEuNDY3LTYuNjA5LTEuNDY3LTExLjM2OCAwLTI1LjY1IDI2LjMyMS01NC4yMTMgNjQuMjE1LTU0LjIxMyAzOC44MjkgMCA2MS4wNSAyOS41NDUgNjYuNzggNDUuOTc5LS4xMDctLjI5NS0uMjA5LS41ODEtLjI5MS0uODc3LTExLjAxNS0zMi4xMjUtNDEuNDc0LTU1LjIxNi03Ny4zNTctNTUuMjE2LTQ1LjEzIDAtODEuNzI5IDM2LjU5LTgxLjcyOSA4MS43MzkgMCA0MC4zNTEgMjkuMTA4IDc0Ljg5MSA2OS40NzkgNzQuODkxIDMyLjE5NyAwIDUzLjg0Mi0xOC4wNTIgNjMuNzU3LTQyLjkzIDUuNDUtMTMuNjE0IDEuNTk1LTI5LjYwNS0xMC43NTctMzguMDA1Ii8%2BPHBhdGggZmlsbD0iI2U0MDMyZSIgZD0iTTE2NC43ODggNjIuNTg5Yy00Ljc3Ny0xNi4wMjYtMjcuMTUzLTQ3LjU3MS02Ny4yODItNDcuNTcxLTM3Ljg5NCAwLTY0LjIxNCAyOC41NjMtNjQuMjE0IDU0LjIxMiAwIDQuNzU5LjI5IDYuOTAxIDEuNDY2IDExLjM2OC0uNDg5LTEuOTUxLS43NC0zLjkwOC0uNzQtNS44MjMgMC0yNi43MjEgMjYuNzQxLTQ1LjIyNyA1NC4yNDgtNDUuMjI3IDM3LjIxOCAwIDY3LjM4OCAzMC4xNzQgNjcuMzg4IDY3LjM5IDAgMjkuMTczLTE2Ljc4NSA1NC40MzctNDEuMTc5IDY2LjU2NXYuMDIzYzMxLjQ1NS0xMS4zOTEgNTMuOTA4LTQxLjUxMiA1My45MDgtNzYuODg0IDAtOC4zNzgtMS4xMjctMTUuNzU5LTMuNTk1LTI0LjA1MyIvPjwvc3ZnPg%3D%3D)](https://www.egovframe.go.kr)
 [![Java](https://img.shields.io/badge/Java-17-007396?logo=openjdk&logoColor=white)](https://openjdk.org/)
-[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5.16-F2F4F9?logo=spring-boot)](https://spring.io/projects/spring-boot)
-[![Spring Modulith](https://img.shields.io/badge/Spring%20Modulith-1.4.11-6DB33F?logo=spring&logoColor=white)](https://spring.io/projects/spring-modulith)
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.2.1-F2F4F9?logo=spring-boot)](https://spring.io/projects/spring-boot)
+[![Spring Modulith](https://img.shields.io/badge/Spring%20Modulith-2.2.0-6DB33F?logo=spring&logoColor=white)](https://spring.io/projects/spring-modulith)
 [![KRDS](https://img.shields.io/badge/KRDS-HTML%20Component%20Kit-256EF4)](https://github.com/KRDS-uiux/krds-uiux)
 [![OpenSearch](https://img.shields.io/badge/OpenSearch-2.19.1-005EB8?logo=opensearch&logoColor=white)](https://opensearch.org/)
 [![Maven](https://img.shields.io/badge/Maven-C71A36?logo=apache-maven&logoColor=white)](https://maven.apache.org/)
@@ -20,9 +20,9 @@ MSA 공통컴포넌트처럼 기능별 경계를 유지하면서도 배포·운�
 
 | 항목       | 내용                                                                     |
 |:-----------|:-------------------------------------------------------------------------|
-| 기반       | 전자정부 표준프레임워크 5.1.0 (`egovframe-boot-starter-parent:5.1.0`, `egovframe-boot-starter-*`), Spring Boot 3.5.x |
+| 기반       | 표준프레임워크 5.1 실행환경, Boot 4 실험용 부모·스타터, Spring Framework 7 |
 | JDK        | 17 (컴파일 기준), 21, 25 |
-| 모듈 구성  | Spring Modulith 1.4.11                                                   |
+| 모듈 구성  | Spring Modulith 2.2.0 (Boot 4.2.1) / 2.1.3 (Boot 4.1.4) |
 | 화면       | Thymeleaf (서버 렌더링) + JSON API                                        |
 | 데이터     | Spring Data JPA, QueryDSL / 기본 내장 HSQLDB (`DATABASE/{db}` 에 DB별 DDL·DML) |
 | 보안       | Spring Security (`egovframe-boot-starter-security`), BCrypt                |
@@ -46,8 +46,10 @@ MSA 공통컴포넌트처럼 기능별 경계를 유지하면서도 배포·운�
 
 ### 빌드 및 실행
 
+개인 포크의 전환 검증용입니다. 공식 지원 조합이 아닙니다. 빌드 도구는 `scripts/boot4-runtime.ref`에 고정한 실행환경 소스에서 부모와 Security·Crypto 스타터를 먼저 빌드합니다. Git, Maven, JDK 17 이상이 필요합니다. JDK 21·25로 실행해도 컴파일 대상은 Java 17입니다. 비교 기준은 Python 3이 설치된 환경에서 `bash scripts/build-boot4.sh 4.1.4`로 선택합니다. 두 버전은 `~/.m2/egovframe-modulith` 아래에 별도 캐시를 사용합니다.
+
 ```bash
-mvn clean package
+bash scripts/build-boot4.sh 4.2.1
 ```
 
 ```bash
@@ -75,7 +77,7 @@ kubectl apply -f k8s/                                                           
 ### 테스트
 
 ```bash
-mvn test
+bash scripts/build-boot4.sh 4.2.1 test
 ```
 
 | 테스트                                                                  | 검증 내용                                    |

@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [work]
   push:
-    branches: [work]
+    branches: [work, feat/spring7-boot4-compat]
 
 permissions:
   contents: read
@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   verify:
-    name: Verify (JDK ${{ matrix.java }})
+    name: Verify (JDK ${{ matrix.java }}, Boot ${{ matrix.boot }})
     if: github.repository == 'leejongyoung/egovframe-modulith-common-components'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -23,6 +23,7 @@ jobs:
       fail-fast: false
       matrix:
         java: [17, 21, 25]
+        boot: ['4.1.4', '4.2.1']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -31,5 +32,30 @@ jobs:
         with:
           distribution: temurin
           java-version: ${{ matrix.java }}
-          cache: maven
-      - run: mvn -B -ntp test
+      - run: bash scripts/build-boot4.sh "${{ matrix.boot }}"
+      - name: Check packaged dependencies and test coverage
+        env:
+          BOOT: ${{ matrix.boot }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          boot = os.environ['BOOT']
+          framework = {'4.1.4': '7.0.12', '4.2.1': '7.1.1'}[boot]
+          with ZipFile('target/egovframe-modulith-common-components.jar') as jar:
+              libs = [Path(n).name for n in jar.namelist() if n.startswith('BOOT-INF/lib/')]
+              assert f'spring-boot-{boot}.jar' in libs
+              assert f'spring-core-{framework}.jar' in libs
+              assert not any(n.startswith(('spring-boot-3.', 'spring-security-core-6.', 'spring-core-6.')) for n in libs)
+              majors = {int.from_bytes(jar.read(n)[6:8], 'big') for n in jar.namelist()
+                        if n.startswith('BOOT-INF/classes/') and n.endswith('.class')}
+              assert majors == {61}, majors
+          reports = [ET.parse(p).getroot() for p in Path('target/surefire-reports').glob('TEST-*.xml')]
+          cases = [c for suite in reports for c in suite.findall('testcase')]
+          assert len(cases) >= 113, len(cases)
+          assert not any(c.find('skipped') is not None for c in cases)
+          print(f'Boot {boot}, Framework {framework}, {len(cases)} tests, Java 17 bytecode')
+          PY

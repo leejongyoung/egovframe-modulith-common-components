@@ -1,4 +1,4 @@
-# 빌드 컨텍스트 제외 (Dockerfile 은 pom.xml, src, DATABASE/hsql 만 사용)
+# 빌드 컨텍스트 제외 (pom.xml, scripts의 빌드 도구, src, DATABASE/hsql 사용)
 target
 .idea
 .git

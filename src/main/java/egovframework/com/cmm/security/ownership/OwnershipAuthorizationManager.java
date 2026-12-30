@@ -49,7 +49,7 @@ public class OwnershipAuthorizationManager implements AuthorizationManager<Metho
     }
 
     @Override
-    public AuthorizationResult authorize(Supplier<Authentication> authentication, MethodInvocation invocation) {
+    public AuthorizationResult authorize(Supplier<? extends Authentication> authentication, MethodInvocation invocation) {
         OwnerCheck ownerCheck = AnnotatedElementUtils.findMergedAnnotation(invocation.getMethod(), OwnerCheck.class);
         if (ownerCheck == null) {
             // Pointcut 을 실행 메서드 패턴(execution)으로 바꾼 경우 애너테이션이 없는 메서드는 판단하지 않음
@@ -59,12 +59,6 @@ public class OwnershipAuthorizationManager implements AuthorizationManager<Metho
         Optional<String> deniedMessageCode = ownershipVerifier.get()
                 .findDeniedMessageCode(ownerCheck.value(), keys, authentication.get());
         return new OwnershipDecision(deniedMessageCode.isEmpty(), deniedMessageCode.orElse(null));
-    }
-
-    @Override
-    @Deprecated
-    public AuthorizationDecision check(Supplier<Authentication> authentication, MethodInvocation invocation) {
-        return (AuthorizationDecision) authorize(authentication, invocation);
     }
 
     /**

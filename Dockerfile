@@ -16,14 +16,13 @@ FROM maven:3.9-eclipse-temurin-17 AS build
 WORKDIR /workspace
 
 COPY pom.xml ./
-RUN --mount=type=cache,target=/root/.m2 \
-    mvn -B -ntp dependency:go-offline
+COPY scripts/build-boot4.sh scripts/boot4-runtime.ref ./scripts/
 
 COPY src ./src
 # 내장 HSQL DB 초기화 스크립트 (pom.xml 에서 classpath:/db/hsql 로 패키징)
 COPY DATABASE/hsql ./DATABASE/hsql
 RUN --mount=type=cache,target=/root/.m2 \
-    mvn -B -ntp -DskipTests package && \
+    bash scripts/build-boot4.sh 4.2.1 package -DskipTests && \
     java -Djarmode=tools -jar target/egovframe-modulith-common-components.jar \
         extract --destination /workspace/app
 

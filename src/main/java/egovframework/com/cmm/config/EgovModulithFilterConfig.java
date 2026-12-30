@@ -3,7 +3,7 @@ package egovframework.com.cmm.config;
 import egovframework.com.cmm.filter.EgovCsrfTokenEagerLoadFilter;
 import egovframework.com.cmm.filter.EgovHtmlTagFilter;
 import egovframework.com.cmm.filter.EgovSecurityHeaderFilter;
-import org.springframework.boot.autoconfigure.security.SecurityProperties;
+import org.springframework.boot.security.autoconfigure.web.servlet.SecurityFilterProperties;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -37,7 +37,7 @@ public class EgovModulithFilterConfig {
         FilterRegistrationBean<EgovCsrfTokenEagerLoadFilter> registration = new FilterRegistrationBean<>(new EgovCsrfTokenEagerLoadFilter());
         registration.addUrlPatterns("/*");
         // Spring Security 필터체인(DEFAULT_FILTER_ORDER) 의 CsrfFilter 직후 실행
-        registration.setOrder(SecurityProperties.DEFAULT_FILTER_ORDER + 1);
+        registration.setOrder(SecurityFilterProperties.DEFAULT_FILTER_ORDER + 1);
         return registration;
     }
 

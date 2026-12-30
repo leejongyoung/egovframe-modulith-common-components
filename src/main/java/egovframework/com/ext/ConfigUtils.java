@@ -1,13 +1,13 @@
 package egovframework.com.ext;
 
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.DeserializationFeature;
+import tools.jackson.databind.json.JsonMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.io.File;
-import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
@@ -22,8 +22,9 @@ import java.util.function.Supplier;
 @Component
 public class ConfigUtils {
 
-    private static final ObjectMapper MAPPER = new ObjectMapper()
-            .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+    private static final JsonMapper MAPPER = JsonMapper.builder()
+            .disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
+            .build();
 
     @Value("${app.search-config-path:}")
     private String configPath;
@@ -51,7 +52,7 @@ public class ConfigUtils {
             resolve(config::getSynonymsPath, config::setSynonymsPath);
             resolve(config::getDictionaryRulesPath, config::setDictionaryRulesPath);
             return config;
-        } catch (IOException | InvalidPathException e) {
+        } catch (JacksonException | InvalidPathException e) {
             log.error("Failed to load search config: {}", e.getMessage(), e);
             return null;
         }
