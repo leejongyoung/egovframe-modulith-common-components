@@ -116,6 +116,7 @@ public class EgovFileServiceImpl extends EgovAbstractServiceImpl implements Egov
         return attachFileId;
     }
 
+    @Transactional
     @Override
     public void deleteFileInfs(FileVO fileVO) {
         if (ObjectUtils.isEmpty(fileVO.getDeleteFileSn())) {
