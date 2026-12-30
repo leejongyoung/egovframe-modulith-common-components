@@ -114,7 +114,7 @@ public class EgovQustnrRspnsResultServiceImpl extends EgovAbstractServiceImpl im
                 repository.save(qustnrRspnsResult);
             }
             return true;
-        } catch (FdlException e) {
+        } catch (FdlException | ArrayIndexOutOfBoundsException e) {
             // 실패를 반환해도 동기 리스너가 저장한 응답자와 앞선 답변이 함께 롤백되어야 한다.
             TransactionAspectSupport.currentTransactionStatus().setRollbackOnly();
             return false;
