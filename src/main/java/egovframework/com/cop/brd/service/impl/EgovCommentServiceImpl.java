@@ -67,6 +67,7 @@ public class EgovCommentServiceImpl extends EgovAbstractServiceImpl implements E
         commentRepository.save(EgovBoardUtility.commentVOToEntity(commentVO));
     }
 
+    @Transactional
     @Override
     public void deleteArticleComment(CommentVO commentVO, Map<String, String> userInfo) {
         CommentId commentId = new CommentId();
