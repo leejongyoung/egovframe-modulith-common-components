@@ -20,6 +20,7 @@ import org.springframework.util.ObjectUtils;
 
 import java.time.LocalDateTime;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -62,6 +63,13 @@ public class EgovStsfdgServiceImpl extends EgovAbstractServiceImpl implements Eg
         if (stsfdgVO.getStsfdgNo().isEmpty()) {
             Long id = idgenServiceStsfdgNo.getNextLongId();
             stsfdgVO.setStsfdgNo(String.valueOf(id));
+        }
+
+        // 동일 사용자가 같은 게시글에 이미 평가했으면 중복 등록하지 않음
+        List<Stsfdg> existing = egovStsfdgRepository.findAllByBbsIdAndNttIdAndWrterId(
+                stsfdgVO.getBbsId(), stsfdgVO.getNttId(), userInfo.get("uniqId"));
+        if (!existing.isEmpty()) {
+            return -1;
         }
 
         if (stsfdgVO.getFrstRegistPnttm() == null) {

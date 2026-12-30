@@ -8,6 +8,8 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
+
 @Repository("brdEgovStsfdgRepository")
 public interface EgovStsfdgRepository extends JpaRepository<Stsfdg, String> {
 
@@ -18,5 +20,7 @@ public interface EgovStsfdgRepository extends JpaRepository<Stsfdg, String> {
             where s.bbsId = :bbsId and s.nttId = :nttId and s.useAt = 'Y'
             """)
     double averageRating(@Param("bbsId") String bbsId, @Param("nttId") long nttId);
+
+    List<Stsfdg> findAllByBbsIdAndNttIdAndWrterId(String bbsId, Long nttId, String wrterId);
 
 }
