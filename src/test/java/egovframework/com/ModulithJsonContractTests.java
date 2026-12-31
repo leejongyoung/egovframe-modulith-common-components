@@ -64,6 +64,13 @@ class ModulithJsonContractTests {
                         TIMESTAMP '2026-05-06 12:34:56', 'USRCNFRM_JSON0000001')
                 """);
 
+        jdbc.update("""
+                INSERT INTO COMTNBBS (NTT_ID, BBS_ID, NTT_NO, NTT_SJ, NTT_CN, ANSWER_AT, PARNTSCTT_NO, ANSWER_LC,
+                                      SORT_ORDR, RDCNT, USE_AT, FRST_REGIST_PNTTM, FRST_REGISTER_ID)
+                VALUES (91902, 'BBSMSTR_000000000001DEFAULTBBS', 1, '삭제할 글', '본문', 'N', 0, 0, 1, 0,
+                        'Y', CURRENT_TIMESTAMP, 'USRCNFRM_JSON0000001')
+                """);
+
         HttpClient http = HttpClient.newBuilder().cookieHandler(new CookieManager()).build();
         client = RestClient.builder().baseUrl("http://127.0.0.1:" + port)
                 .requestFactory(new JdkClientHttpRequestFactory(http)).defaultHeader("Accept-Language", "ko").build();
@@ -135,6 +142,41 @@ class ModulithJsonContractTests {
         assertThat(comment.has("password")).isFalse();
     }
 
+    // 게시글 상세 화면(boardDetail.html)은 필요한 필드만 보냅니다. 생략한 필드 때문에 요청이 거절되면 안 됩니다.
+    @Test
+    void satisfactionScreenRequestsOmitUnusedFields() {
+        String article = "\"bbsId\":\"BBSMSTR_000000000001DEFAULTBBS\",\"nttId\":\"91901\"";
+        assertThat(text(post("/cop/brd/insertStsfdg", "{" + article + ",\"stsfdgCn\":\"도움이 됐습니다.\",\"stsfdg\":\"4\"}")))
+                .isEqualTo("등록이 완료되었습니다.");
+        JsonNode list = json(post("/cop/brd/selectStsfdgList", "{" + article + ",\"pageIndex\":1}"), HttpStatus.OK);
+        assertThat(list.at("/response/totalElements").intValue()).isOne();
+        JsonNode saved = list.at("/response/content/0");
+        assertThat(saved.path("stsfdgCn").asString()).isEqualTo("도움이 됐습니다.");
+        assertThat(saved.path("stsfdg").intValue()).isEqualTo(4);
+        assertThat(saved.has("password")).isFalse();
+        assertThat(text(post("/cop/brd/deleteStsfdg", "{" + article + ",\"stsfdgNo\":\"" + saved.path("stsfdgNo").asString() + "\"}")))
+                .isEqualTo("삭제되었습니다.");
+        list = json(post("/cop/brd/selectStsfdgList", "{" + article + ",\"pageIndex\":1}"), HttpStatus.OK);
+        assertThat(list.at("/response/totalElements").intValue()).isZero();
+    }
+
+    @Test
+    void articleDeletionScreenSendsOnlyIdentifiers() {
+        assertThat(text(post("/cop/brd/deleteBoard", """
+                {"bbsId":"BBSMSTR_000000000001DEFAULTBBS","nttId":"91902"}
+                """))).isEqualTo("게시글이 삭제되었습니다.");
+    }
+
+    @Test
+    void nullAndEmptyPagingNumbersKeepPrimitiveDefaults() {
+        for (String empty : new String[]{"null", "\"\""}) {
+            JsonNode body = json(post(COMMENTS, """
+                    {"bbsId":"BBSMSTR_000000000001DEFAULTBBS","nttId":91901,"pageIndex":1,"recordCountPerPage":%s}
+                    """.formatted(empty)), HttpStatus.OK);
+            assertThat(body.at("/response/totalElements").intValue()).isOne();
+        }
+    }
+
     @Test
     void invalidPageReturnsLocalizedBadRequest() {
         JsonNode error = json(post(COMMENTS, "{\"pageIndex\":0}"), HttpStatus.BAD_REQUEST);
@@ -163,10 +205,20 @@ class ModulithJsonContractTests {
         assertThat(error.path("status").intValue()).isEqualTo(status.value());
         assertThat(error.path("error").asString()).isEqualTo(status.getReasonPhrase());
         assertThat(error.path("path").asString()).isEqualTo(COMMENTS);
+        // Jackson 3 기본값은 같은 시각을 Z로 씁니다. 기존 소비자가 받던 표기를 유지합니다.
+        assertThat(error.path("timestamp").asString()).endsWith("+00:00");
     }
 
     private RestClient.RequestHeadersSpec<?> post(String path, String body) {
         return client.post().uri(path).header("X-CSRF-TOKEN", csrf).contentType(MediaType.APPLICATION_JSON).body(body);
+    }
+
+    private String text(RestClient.RequestHeadersSpec<?> request) {
+        return request.exchange((req, response) -> {
+            String body = response.bodyTo(String.class);
+            assertThat(response.getStatusCode()).as(body).isEqualTo(HttpStatus.OK);
+            return body;
+        });
     }
 
     private JsonNode json(RestClient.RequestHeadersSpec<?> request, HttpStatus status) {

@@ -47,7 +47,7 @@ jobs:
 
           suite = ET.parse('target/surefire-reports/TEST-egovframework.com.ModulithJsonContractTests.xml').getroot()
           cases = suite.findall('testcase')
-          assert len(cases) == int(suite.get('tests')) >= 6, len(cases)
+          assert len(cases) == int(suite.get('tests')) == 9, len(cases)
           assert all(suite.get(key) == '0' for key in ('skipped', 'failures', 'errors')), suite.attrib
           assert not any(c.find('skipped') is not None for c in cases)
           props = {p.get('name'): p.get('value') for p in suite.findall('properties/property')}
