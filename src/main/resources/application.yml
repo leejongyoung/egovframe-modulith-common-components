@@ -14,6 +14,10 @@ server:
 spring:
   application:
     name: EgovModulith
+  jackson:
+    # Jackson 3은 기본 생성자보다 @AllArgsConstructor를 우선합니다. 화면이 생략한 필드의 초깃값이 사라지고
+    # 숫자 필드는 400으로 거절되므로 기존 요청·응답 계약을 유지합니다.
+    use-jackson2-defaults: true
   modulith:
     detection-strategy: explicitly-annotated # @ApplicationModule 선언 패키지만 모듈로 인식
   task:
